@@ -6,7 +6,7 @@ $data = json_decode(file_get_contents("php://input"));
 
 if(isset($data->email) && isset($data->senha)) {
     $email = $data->email;
-    $senha = password_hash($data->senha, PASSWORD_DEFAULT); // Criptografia da senha
+    $senha = password_hash($data->senha, PASSWORD_DEFAULT);
     $nascimento = $data->nascimento;
     $telefone = $data->telefone;
 
