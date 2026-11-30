@@ -21,14 +21,14 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const email = document.getElementById('email').value;
             const password = document.getElementById('senha').value;
-            const dob = document.getElementById('dob').value;
+            const dob = document.getElementById('nascimento').value;
             const phone = document.getElementById('telefone').value;
 
             try {
                 const response = await fetch('api/Registro.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, senha, dob, telefone })
+                    body: JSON.stringify({ email, senha, nascimento, telefone })
                 });
 
                 const result = await response.json();
