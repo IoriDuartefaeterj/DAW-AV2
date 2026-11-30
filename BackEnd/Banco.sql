@@ -5,7 +5,7 @@ CREATE TABLE usuários (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
     senha VARCHAR(255) NOT NULL,
-    dob DATE,
+    nascimento DATE,
     telefone VARCHAR(20),
     pontos INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
