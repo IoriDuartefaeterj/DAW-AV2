@@ -15,7 +15,7 @@ CREATE TABLE serviços (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     descrição TEXT,
-    price DECIMAL(10,2)
+    preço DECIMAL(10,2)
 );
 
 CREATE TABLE profissionais (
