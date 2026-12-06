@@ -8,12 +8,12 @@ $data = json_decode(file_get_contents("php://input"), true);
 
 try {
     switch ($action) {
-        case 'listar_servicos':
+        case 'listar_serviços':
             $stmt = $pdo->query("SELECT * FROM serviços ORDER BY id DESC");
             echo json_encode(["status" => "success", "data" => $stmt->fetchAll()]);
             break;
 
-        case 'salvar_servico':
+        case 'salvar_serviço':
             if (!empty($data['id'])) {
                 $stmt = $pdo->prepare("UPDATE serviços SET nome=?, descrição=?, preço=?, icone=? WHERE id=?");
                 $stmt->execute([$data['nome'], $data['descricao'], $data['preco'], $data['icone'], $data['id']]);
@@ -24,7 +24,7 @@ try {
             echo json_encode(["status" => "success", "message" => "Serviço salvo com sucesso!"]);
             break;
 
-        case 'excluir_servico':
+        case 'excluir_serviço':
             $stmt = $pdo->prepare("DELETE FROM serviços WHERE id=?");
             $stmt->execute([$data['id']]);
             echo json_encode(["status" => "success", "message" => "Serviço removido!"]);
