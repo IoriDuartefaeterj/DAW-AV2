@@ -5,11 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageSubtitle = document.getElementById('pageSubtitle');
 
     const headersInfo = {
-        servicos: {
+        serviços: {
             title: 'Nossas especialidades',
             sub: 'Crie ou altere os serviços prestados pelo salão.'
         },
-        funcionarios: {
+        funcionários: {
             title: 'Equipe de Profissionais',
             sub: 'Adicione novos especialistas ou remova colaboradores.'
         },
@@ -40,42 +40,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (document.getElementById('gridServicos')) {
-        carregarServicos();
+        carregarServiços();
         carregarProfissionais();
         carregarPromocoes();
         carregarAgendamentos();
     }
 
-    const formServico = document.getElementById('formServico');
-    if (formServico) {
-        formServico.addEventListener('submit', async (e) => {
+    const formServiço = document.getElementById('formServico');
+    if (formServiço) {
+        formServiço.addEventListener('submit', async (e) => {
             e.preventDefault();
             const payload = {
-                id: document.getElementById('servicoId').value,
-                nome: document.getElementById('servicoNome').value,
-                preco: document.getElementById('servicoPreco').value,
-                icone: document.getElementById('servicoIcone').value,
-                descricao: document.getElementById('servicoDescricao').value
+                id: document.getElementById('serviçoId').value,
+                nome: document.getElementById('serviçoNome').value,
+                preco: document.getElementById('serviçoPreco').value,
+                icone: document.getElementById('serviçoIcone').value,
+                descricao: document.getElementById('serviçoDescrição').value
             };
 
-            const res = await fetch('api/AdminAPI.php?action=salvar_servico', {
+            const res = await fetch('api/AdminAPI.php?action=salvar_serviço', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
             const json = await res.json();
             if (json.status === 'success') {
-                fecharModalServico();
-                carregarServicos();
+                fecharModalServiço();
+                carregarServiços();
             } else {
                 alert(json.message);
             }
         });
     }
 
-    const formFuncionario = document.getElementById('formFuncionario');
-    if (formFuncionario) {
-        formFuncionario.addEventListener('submit', async (e) => {
+    const formFuncionário = document.getElementById('formFuncionario');
+    if (formFuncionário) {
+        formFuncionário.addEventListener('submit', async (e) => {
             e.preventDefault();
             const payload = {
                 nome: document.getElementById('profNome').value,
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             const json = await res.json();
             if (json.status === 'success') {
-                formFuncionario.reset();
+                formFuncionário.reset();
                 carregarProfissionais();
             } else {
                 alert(json.message);
@@ -147,10 +147,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-async function carregarServicos() {
-    const res = await fetch('api/AdminAPI.php?action=listar_servicos');
+async function carregarServiços() {
+    const res = await fetch('api/AdminAPI.php?action=listar_serviços');
     const json = await res.json();
-    const grid = document.getElementById('gridServicos');
+    const grid = document.getElementById('gridServiços');
     grid.innerHTML = '';
 
     (json.data || []).forEach(s => {
@@ -175,19 +175,19 @@ async function carregarServicos() {
     });
 }
 
-function abrirModalServico(servico = null) {
-    const modal = document.getElementById('modalServico');
-    document.getElementById('modalServicoTitulo').textContent = servico ? 'Alterar Serviço' : 'Adicionar Serviço';
-    document.getElementById('servicoId').value = servico ? servico.id : '';
-    document.getElementById('servicoNome').value = servico ? servico.nome : '';
-    document.getElementById('servicoPreco').value = servico ? servico.preço : '';
-    document.getElementById('servicoIcone').value = servico ? servico.icone : 'fa-scissors';
-    document.getElementById('servicoDescricao').value = servico ? servico.descrição : '';
+function abrirModalServiço(servico = null) {
+    const modal = document.getElementById('modalServiço');
+    document.getElementById('modalServiçoTitulo').textContent = servico ? 'Alterar Serviço' : 'Adicionar Serviço';
+    document.getElementById('serviçoId').value = servico ? servico.id : '';
+    document.getElementById('serviçoNome').value = servico ? servico.nome : '';
+    document.getElementById('serviçoPreco').value = servico ? servico.preço : '';
+    document.getElementById('serviçoIcone').value = servico ? servico.icone : 'fa-scissors';
+    document.getElementById('serviçoDescrição').value = servico ? servico.descrição : '';
     modal.classList.add('open');
 }
 
-function fecharModalServico() {
-    document.getElementById('modalServico').classList.remove('open');
+function fecharModalServiço() {
+    document.getElementById('modalServiço').classList.remove('open');
 }
 
 async function carregarProfissionais() {
