@@ -17,10 +17,10 @@
         </div>
 
         <nav class="side-nav">
-            <button class="nav-item active" data-tab="servicos">
+            <button class="nav-item active" data-tab="serviços">
                 <i class="fa-solid fa-scissors"></i> Especialidades & Serviços
             </button>
-            <button class="nav-item" data-tab="funcionarios">
+            <button class="nav-item" data-tab="funcionários">
                 <i class="fa-solid fa-users"></i> Equipe & Profissionais
             </button>
             <button class="nav-item" data-tab="promocoes">
@@ -47,21 +47,21 @@
             </div>
         </header>
 
-        <section id="tab-servicos" class="tab-section active">
+        <section id="tab-serviços" class="tab-section active">
             <div class="section-toolbar">
                 <h2>Catálogo de Serviços</h2>
                 <button class="btn-primary" onclick="abrirModalServico()">
                     <i class="fa-solid fa-plus"></i> Adicionar Serviço
                 </button>
             </div>
-            <div id="gridServicos" class="cards-grid"></div>
+            <div id="gridServiços" class="cards-grid"></div>
         </section>
 
-        <section id="tab-funcionarios" class="tab-section">
+        <section id="tab-funcionários" class="tab-section">
             <div class="split-layout">
                 <div class="form-card">
                     <h3>Novo Profissional</h3>
-                    <form id="formFuncionario">
+                    <form id="formFuncionário">
                         <div class="form-group">
                             <label>Nome</label>
                             <input type="text" id="profNome" placeholder="Ex: Maria Silva" required>
@@ -146,21 +146,21 @@
         </section>
     </main>
 
-    <div id="modalServico" class="modal-overlay">
+    <div id="modalServiço" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 id="modalServicoTitulo">Adicionar Serviço</h3>
+                <h3 id="modalServiçoTitulo">Adicionar Serviço</h3>
                 <button class="close-modal" onclick="fecharModalServico()">&times;</button>
             </div>
-            <form id="formServico">
-                <input type="hidden" id="servicoId">
+            <form id="formServiço">
+                <input type="hidden" id="serviçoId">
                 <div class="form-group">
                     <label>Nome do Serviço</label>
-                    <input type="text" id="servicoNome" placeholder="Ex: Corte de Cabelo" required>
+                    <input type="text" id="serviçoNome" placeholder="Ex: Corte de Cabelo" required>
                 </div>
                 <div class="form-group">
                     <label>Preço (R$)</label>
-                    <input type="number" step="0.01" id="servicoPreco" placeholder="70.00" required>
+                    <input type="number" step="0.01" id="serviçoPreço" placeholder="70.00" required>
                 </div>
                 <div class="form-group">
                     <label>Ícone</label>
@@ -175,7 +175,7 @@
                 </div>
                 <div class="form-group">
                     <label>Descrição</label>
-                    <textarea id="servicoDescricao" rows="3" required></textarea>
+                    <textarea id="serviçoDescrição" rows="3" required></textarea>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" onclick="fecharModalServico()">Cancelar</button>
